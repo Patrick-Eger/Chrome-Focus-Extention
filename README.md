@@ -574,7 +574,7 @@ estimate for tasks without an estimate are configurable in Settings.
 node --test
 ```
 
-560 checks across 19 suites, no dependencies and no build step - `node --test`
+572 checks across 24 suites, no dependencies and no build step - `node --test`
 discovers `tests/*.test.mjs` on its own. Node 20 or newer.
 
 `background.js` and `newtab.js` are browser scripts, so the suites evaluate them in
@@ -594,6 +594,18 @@ What they do not: real Chrome, real rendering, and the real Google and Notion AP
 Anything visual, and the first call against a live API, still has to be tried by
 hand.
 
+## Package for the Chrome Web Store
+
+```bash
+scripts/package.sh
+```
+
+Writes `dist/focus-desk-<version>.zip` with only the files the extension loads. The
+list in the script is explicit, so tests, screenshots and notes cannot end up in the
+upload by accident; `tests/package.test.mjs` fails when a page or the manifest refers
+to a file the list leaves out. The script warns while the Google client ID is still
+the placeholder.
+
 ## Project structure
 
 - `background.js` - storage migration, focus state, blocking rules, work-block
@@ -604,6 +616,7 @@ hand.
 - `blocked.html`, `blocked.css`, `blocked.js` - focus gate experience
 - `popup.html`, `popup.css`, `popup.js` - quick controls
 - `manifest.json` - Manifest V3 permissions, entry points, and OAuth configuration
+- `scripts/package.sh` - builds the store ZIP
 - `tests/` - `node --test` suites and their stubs; not loaded by the extension
 
 ## Current boundaries
